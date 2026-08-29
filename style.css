@@ -1,0 +1,387 @@
+:root {
+  --primary-color: #1b4332;
+  --secondary-color: #2d6a4f;
+  --accent-color: #52b788;
+  --bg-gradient-start: #081c15;
+  --bg-gradient-end: #1b4332;
+  --card-bg: rgba(255, 255, 255, 0.92);
+  --text-dark: #1f2937;
+  --text-muted: #4b5563;
+  --shadow: 0 20px 30px rgba(0, 0, 0, 0.25);
+  --radius: 20px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-gradient-start);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Hero Section / Portada */
+.hero-section {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  /* Fondo de paisaje tropical */
+  background: linear-gradient(180deg, rgba(135, 206, 235, 0.6) 0%, rgba(76, 175, 80, 0.7) 100%),
+              url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.4) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  animation: heroFadeIn 1.2s ease-out forwards;
+}
+
+.hero-img-card {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto 25px auto;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 4px solid #ffffff;
+  transform: scale(0.95);
+  animation: zoomIn 1s ease-out 0.3s forwards;
+}
+
+.hero-img-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hero-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  margin-bottom: 10px;
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  color: #e2e8f0;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+
+/* Fondo animado de bosque, viento y nubes */
+.forest-background-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, #132a13 0%, #1b4332 50%, #081c15 100%);
+  overflow: hidden;
+}
+
+/* Animación de Nubes */
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 100px;
+  filter: blur(8px);
+  animation: moveClouds linear infinite;
+}
+
+.cloud::before, .cloud::after {
+  content: '';
+  position: absolute;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+}
+
+.cloud-1 {
+  width: 200px;
+  height: 60px;
+  top: 10%;
+  left: -220px;
+  animation-duration: 35s;
+}
+
+.cloud-2 {
+  width: 300px;
+  height: 90px;
+  top: 25%;
+  left: -320px;
+  animation-duration: 45s;
+  animation-delay: 5s;
+}
+
+.cloud-3 {
+  width: 150px;
+  height: 50px;
+  top: 40%;
+  left: -170px;
+  animation-duration: 28s;
+  animation-delay: 12s;
+}
+
+/* Animación de Viento */
+.wind {
+  position: absolute;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  border-radius: 50%;
+  animation: blowWind ease-in-out infinite;
+}
+
+.wind-1 {
+  width: 400px;
+  top: 20%;
+  left: -400px;
+  animation-duration: 6s;
+}
+
+.wind-2 {
+  width: 600px;
+  top: 60%;
+  left: -600px;
+  animation-duration: 8s;
+  animation-delay: 3s;
+}
+
+/* Contenido Principal */
+.main-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 20px 100px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+/* Cards de contenido */
+.story-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius);
+  padding: 35px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  /* Scroll Animation Trigger */
+  animation: scrollFadeIn linear both;
+  animation-timeline: view();
+  animation-range: entry 10% cover 30%;
+}
+
+.story-card.highlight-card {
+  border: 2px solid var(--accent-color);
+  box-shadow: 0 0 25px rgba(82, 183, 136, 0.4), var(--shadow);
+  animation: scrollHighlightIn linear both;
+  animation-timeline: view();
+  animation-range: entry 10% cover 35%;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.card-header h2 {
+  font-size: 1.8rem;
+  color: var(--primary-color);
+}
+
+.badge {
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.badge.red { background-color: #e63946; }
+.badge.blue { background-color: #0077b6; }
+.badge.green { background-color: #2a9d8f; }
+.badge.gold { background-color: #e76f51; }
+
+.description {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+}
+
+.highlight-text {
+  font-weight: 600;
+  color: var(--primary-color);
+  background: rgba(82, 183, 136, 0.15);
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent-color);
+  border-radius: 4px;
+}
+
+.final-note {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+/* Imágenes dentro de cards */
+.image-wrapper {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.image-wrapper.full-width img,
+.image-wrapper.media-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.image-wrapper:hover img {
+  transform: scale(1.02);
+}
+
+/* Galería de Capturas */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.gallery-item {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+  border: 2px solid #fff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: pulseHighlight 3s infinite alternate;
+}
+
+.gallery-item:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 14px 28px rgba(0,0,0,0.25);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Botón Flotante WhatsApp */
+.whatsapp-btn {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 60px;
+  height: 60px;
+  background-color: #25d366;
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+  z-index: 1000;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.whatsapp-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 25px rgba(37, 211, 102, 0.7);
+}
+
+/* Keyframe Animations */
+@keyframes heroFadeIn {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes moveClouds {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(100vw + 400px)); }
+}
+
+@keyframes blowWind {
+  0% { transform: translateX(0) scaleY(1); opacity: 0; }
+  50% { opacity: 0.8; }
+  100% { transform: translateX(calc(100vw + 600px)) scaleY(1.5); opacity: 0; }
+}
+
+@keyframes scrollFadeIn {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scrollHighlightIn {
+  0% { opacity: 0; transform: translateY(60px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes pulseHighlight {
+  0% { box-shadow: 0 0 0 rgba(82, 183, 136, 0); }
+  100% { box-shadow: 0 0 15px rgba(82, 183, 136, 0.6); }
+}
+
+/* Adaptación Móvil */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.1rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+
+  .main-content {
+    padding: 30px 15px 80px 15px;
+    gap: 30px;
+  }
+
+  .story-card {
+    padding: 20px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .whatsapp-btn {
+    width: 50px;
+    height: 50px;
+    bottom: 20px;
+    right: 20px;
+  }
+}
